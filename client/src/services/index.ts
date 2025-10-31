@@ -15,7 +15,7 @@ const validateFormData = (formData: any): string | null => {
   return null; // No errors
 };
 
-const callCandidateDetails = async (formData: any) => {
+const callCreateCandidate = async (formData: any) => {
   console.log("Form Data in service:", formData);
   const validationError = validateFormData(formData);
   if (validationError) {
@@ -38,7 +38,7 @@ const callCandidateDetails = async (formData: any) => {
   } catch (error: any) {
     const errorMessage = error.response?.data?.message;
     // Log the error for debugging
-    console.error("Error in callCandidateDetails:", error.response.data.error|| error.message);
+    console.error("Error in callCreateCandidate:", error.response.data.error|| error.message);
     alert((error.response?.data?.error || error.message));
     // Throw a custom error message
     throw new Error(errorMessage || "Failed to submit candidate details");
@@ -104,4 +104,16 @@ const callhandlePaymentChange = async (amount: any, formData: any, setFormData: 
     alert("An error occurred while processing the payment. Please try again.");
   }
 };
-export { callCandidateDetails, callhandlePaymentChange };
+const callCandidateDetails = async () => {
+  try {
+    const response = await axios.get("http://localhost:5000/api/candidateRoute/total-candidate",{
+      headers: {
+        "Content-Type": "application/json",},
+    });
+    return response.data; // Axios automatically parses JSON responses
+  }catch (error: any) {
+    const errorMessage = error.response?.data?.message;
+    console.error("Error in callCandidateDetails:", errorMessage || error.message);
+  }};
+
+export { callCreateCandidate, callhandlePaymentChange, callCandidateDetails };
