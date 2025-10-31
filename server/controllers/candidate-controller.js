@@ -16,7 +16,7 @@ const candidateSchema = joi.object({
     PaymentID: joi.string().required(),
 });
 
-const CandidateDetails = async (req, res, next) => {
+const CreateCandidate = async (req, res, next) => {
     console.log("Received candidate details:", req.body); // Debugging log
     let { FirstName, LastName, Email, Phone, DateofBirth, Grade, College, FieldOfInterest, CareerGoal, Notes, Terms, PaymentID } = req.body;
 
@@ -72,4 +72,13 @@ const CandidateDetails = async (req, res, next) => {
     }
 };
 
-module.exports = { CandidateDetails };
+const CandidateDetails = async (req, res, next) => {
+    try {
+
+        const totalCandidates = await Candidate.find({});
+        return res.status(200).json({ success: true, totalCandidates: totalCandidates });
+    } catch (error) {
+        return res.status(500).json({ success: false, error: 'Server error - Unable to fetch data' });
+    }
+}
+module.exports = { CreateCandidate, CandidateDetails };
